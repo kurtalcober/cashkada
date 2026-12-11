@@ -3,6 +3,13 @@
 // Every reply looks like: {"success":bool,"message":string,"data":object|null}
 
 header('Content-Type: application/json; charset=utf-8');
+// Lets the app run in Chrome on this laptop
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (preg_match('#^http://(localhost|127\.0\.0\.1)(:\d+)?$#', $origin)) {
+    header("Access-Control-Allow-Origin: $origin");
+    header('Access-Control-Allow-Headers: Content-Type, X-Auth-Token');
+}
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') exit;
 date_default_timezone_set('Asia/Manila');
 
 function reply($success, $message, $data = null, $code = 200) {
